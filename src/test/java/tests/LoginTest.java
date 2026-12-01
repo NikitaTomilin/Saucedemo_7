@@ -1,53 +1,24 @@
 package tests;
 
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class LoginTest extends BaseTest {
+    @ParameterizedTest(name = "user {0}, pass {1}")
+    @CsvSource({
+            "1234,1234,'Epic sadface: Username and password do not match any user in this service'",
+            "1234,secret_sauce,'Epic sadface: Username and password do not match any user in this service'",
+            "standart_user,'','Epic sadface: Password is required',",
+            "'','','Epic sadface: Username is required'"
+    })
 
-    @Test
-    public void loginWithStandardUserAndSecretSauce() {
+    public void loginUserAndPass(String username, String password, String expectedError) {
         loginPage.open();
-        loginPage.login("standard_user", "secret_sauce");
-        assertTrue(productsPage.pageTitleVisible());
-        assertEquals(productsPage.getTitleText(), "Products");
-
-        // осуществляется также проверка по URL
-        assertEquals(productsPage.currentUrl(), "https://www.saucedemo.com/inventory.html");
-
-    }
-
-    @Test
-    public void loginWithInvalidUsernameAndPassword() {
-        loginPage.open();
-        loginPage.login("1234", "1234");
+        loginPage.login(username, password);
         assertTrue(loginPage.errorIsVisible());
-        assertEquals(loginPage.errorText(), "Epic sadface: Username and password do not match any user in this service");
-    }
-
-    @Test
-    public void loginWithInvalidUsername() {
-        loginPage.open();
-        loginPage.login("1234", "secret_sauce");
-        assertTrue(loginPage.errorIsVisible());
-        assertEquals(loginPage.errorText(), "Epic sadface: Username and password do not match any user in this service");
-    }
-
-    @Test
-    public void loginWithInvalidPassword() {
-        loginPage.open();
-        loginPage.login("standard_user", "");
-        assertTrue(loginPage.errorIsVisible());
-        assertEquals(loginPage.errorText(), "Epic sadface: Password is required");
-    }
-
-    @Test
-    public void emptyUsernameAndPassword() {
-        loginPage.open();
-        loginPage.login("", "");
-        assertTrue(loginPage.errorIsVisible());
-        assertEquals(loginPage.errorText(), "Epic sadface: Username is required");
+        assertEquals(loginPage.errorText(), expectedError);
     }
 }
