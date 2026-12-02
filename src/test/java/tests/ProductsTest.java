@@ -21,12 +21,12 @@ public class ProductsTest extends BaseTest {
     @Order(1)
     @DisplayName("Проверка счетчика корзины")
     @Test
-    public void clickAddToCart() {
+    public void checkCartCounter() {
         loginPage.open();
         loginPage.login("standard_user", "secret_sauce");
         assertEquals(DASHBOARD_URL, driver.getCurrentUrl());
-        productsPage.checkTextAddToCart();
-        productsPage.checkTextAddToCart();
+        productsPage.clickTextAddToCart();
+        productsPage.clickTextAddToCart();
         assertTrue(productsPage.visibleCartCounter());
         assertEquals(productsPage.getTextCartCounter(), "2");
     }

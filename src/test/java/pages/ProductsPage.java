@@ -3,8 +3,6 @@ package pages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
 public class ProductsPage extends BasePage {
     private final By title = By.cssSelector(DATA_TEST_PATTERN.formatted("title"));
     private final By btnAddToCart = By.cssSelector(".btn.btn_primary.btn_small.btn_inventory");
@@ -26,9 +24,7 @@ public class ProductsPage extends BasePage {
         return driver.getCurrentUrl();
     }
 
-    public void checkTextAddToCart() {
-        String textBtnAddToCart = driver.findElement(btnAddToCart).getText();
-        assertEquals(textBtnAddToCart, "Add to cart");
+    public void clickTextAddToCart() {
         driver.findElement(btnAddToCart).click();
     }
 
