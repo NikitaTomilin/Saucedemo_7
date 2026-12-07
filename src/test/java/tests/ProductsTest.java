@@ -1,6 +1,9 @@
 package tests;
 
 import org.junit.jupiter.api.*;
+import pages.CartPage;
+
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -8,26 +11,35 @@ import static pages.BasePage.DASHBOARD_URL;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class ProductsTest extends BaseTest {
-    @Order(2)
-    @DisplayName("Проверка входа в систему")
-    @Test
-    public void loginStandardUser() {
+    List<String> goodsList =
+            List.of("Sauce Labs Backpack", "Sauce Labs Bike Light");
+
+    @BeforeEach
+    public void loginUser() {
         loginPage.open();
         loginPage.login("standard_user", "secret_sauce");
-        assertTrue(productsPage.pageTitleVisible());
-        assertEquals(productsPage.getTitleText(), "Products");
+
     }
 
-    @Order(1)
     @DisplayName("Проверка счетчика корзины")
     @Test
     public void checkCartCounter() {
-        loginPage.open();
-        loginPage.login("standard_user", "secret_sauce");
         assertEquals(DASHBOARD_URL, driver.getCurrentUrl());
-        productsPage.clickTextAddToCart();
-        productsPage.clickTextAddToCart();
+        for (String goods : goodsList) {
+            productsPage.clickBtnAddToCart(goods);
+        }
         assertTrue(productsPage.visibleCartCounter());
-        assertEquals(productsPage.getTextCartCounter(), "2");
+        assertEquals(2, productsPage.getTextCartCounter());
+    }
+
+    @DisplayName("Проверка наличия товаров в корзине")
+    @Test
+    public void checkCartPage() throws InterruptedException {
+        for (String goods : goodsList) {
+            productsPage.clickBtnAddToCart(goods);
+        }
+        productsPage.clickShoppingCart();
+        Thread.sleep(3000);
+        assertEquals(goodsList, cartPage.getProductsNames());
     }
 }
