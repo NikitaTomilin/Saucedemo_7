@@ -2,6 +2,7 @@ package tests;
 
 import org.junit.jupiter.api.*;
 import pages.CartPage;
+import user.UserFactory;
 
 import java.util.List;
 
@@ -17,7 +18,7 @@ public class ProductsTest extends BaseTest {
     @BeforeEach
     public void loginUser() {
         loginPage.open();
-        loginPage.login("standard_user", "secret_sauce");
+        loginPage.login(UserFactory.withAdminPermission());
 
     }
 
