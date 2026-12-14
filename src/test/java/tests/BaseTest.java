@@ -13,7 +13,7 @@ import java.time.Duration;
 
 public class BaseTest {
     WebDriver driver;
-    LoginPage loginPage;
+    static LoginPage loginPage;
     ProductsPage productsPage;
     CartPage cartPage;
 
