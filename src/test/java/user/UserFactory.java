@@ -17,7 +17,7 @@ public class UserFactory {
         );
     }
 
-    public static User withStandardPermission() {
+    public static User withStandardUser() {
         return new User(
                 PropertyReader.getProperty("saucedemo.standardUser"),
                 PropertyReader.getProperty("saucedemo.password")

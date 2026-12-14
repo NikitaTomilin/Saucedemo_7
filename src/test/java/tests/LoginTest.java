@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class LoginTest extends BaseTest {
     static Stream incorrectData() {
-        User standardUser = UserFactory.withStandardPermission();
+        User standardUser = UserFactory.withStandardUser();
         return Stream.of(
                 Arguments.of(
                         UserFactory.withLockedOutPermission(),
