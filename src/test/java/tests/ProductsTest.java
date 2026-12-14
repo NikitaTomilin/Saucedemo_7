@@ -1,7 +1,6 @@
 package tests;
 
 import org.junit.jupiter.api.*;
-import pages.CartPage;
 import user.UserFactory;
 
 import java.util.List;

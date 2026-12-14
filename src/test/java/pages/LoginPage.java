@@ -24,13 +24,6 @@ public class LoginPage {
         driver.findElement(submitBtn).click();
     }
 
-    public void login(String user, String password) {
-        driver.findElement(loginInput).sendKeys(user);
-        driver.findElement(passwordInput).sendKeys(password);
-        driver.findElement(submitBtn).click();
-    }
-
-
     public boolean errorIsVisible() {
         return driver.findElement(errorMessage).isDisplayed();
     }
