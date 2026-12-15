@@ -1,8 +1,11 @@
 package pages;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import user.User;
+
+import static pages.BasePage.DASHBOARD_URL;
 
 /**
  * Страница авторизации
@@ -18,6 +21,7 @@ public class LoginPage {
         this.driver = driver;
     }
 
+    @Step("Авторизовываемся под кредами: {user.email}, {user.password}")
     public void login(User user) {
         driver.findElement(loginInput).sendKeys(user.getEmail());
         driver.findElement(passwordInput).sendKeys(user.getPassword());
@@ -28,8 +32,9 @@ public class LoginPage {
         return driver.findElement(errorMessage).isDisplayed();
     }
 
+    @Step("Открываем нужную страницу")
     public void open() {
-        driver.get("https://www.saucedemo.com");
+        driver.get(DASHBOARD_URL);
     }
 
     public String errorText() {
