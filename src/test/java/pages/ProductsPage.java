@@ -1,5 +1,6 @@
 package pages;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
@@ -26,6 +27,7 @@ public class ProductsPage extends BasePage {
         return driver.getCurrentUrl();
     }
 
+    @Step("Добавляем товар в корзину")
     public void clickBtnAddToCart(String goodsName) {
         By addToCartButton = By.xpath(ADD_TO_CART.formatted(goodsName));
         driver.findElement(addToCartButton).click();
